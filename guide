@@ -1,0 +1,65 @@
+You can customize voice, accent, speaking speed, pitch, volume, translation engine, and folder naming directly in your Python script. Here is the complete breakdown of every setting you can change.
+
+1. Voice & Regional Accent (VOICE)
+
+Microsoft Edge TTS includes 16 German neural voices across Germany, Austria, and Switzerland. Replace the VOICE string in your script with any of these exact codes:
+
+Region	Voice Code	Gender	Best For
+Germany (de-DE)	"de-DE-KatjaNeural"	Female	Clear, standard pronunciation (Best default)
+Germany (de-DE)	"de-DE-ConradNeural"	Male	Natural, clear male voice
+Germany (de-DE)	"de-DE-AmalaNeural"	Female	Warm, friendly conversational tone
+Germany (de-DE)	"de-DE-KillianNeural"	Male	Casual, everyday speaking style
+Germany (de-DE)	"de-DE-SeraphinaMultilingualNeural"	Female	Smooth, modern narration
+Germany (de-DE)	"de-DE-FlorianMultilingualNeural"	Male	Smooth, modern narration
+Austria (de-AT)	"de-AT-IngridNeural"	Female	Austrian German accent
+Austria (de-AT)	"de-AT-JonasNeural"	Male	Austrian German accent
+Switzerland (de-CH)	"de-CH-LeniNeural"	Female	Swiss High German accent
+Switzerland (de-CH)	"de-CH-JanNeural"	Male	Swiss High German accent
+
+(Additional de-DE voices available: BerndNeural, ChristophNeural, ElkeNeural, GiselaNeural, KasperNeural, KlarissaNeural, KlausNeural, LouisaNeural, MajaNeural, RalfNeural, TanjaNeural.)
+
+2. Audio Delivery Controls (rate, pitch, volume)
+
+Inside edge_tts.Communicate(...), you can pass three optional parameters to fine-tune how the German sounds:
+• Speaking Speed (rate). Controls how fast or slow the speaker talks.
+	• Slower for beginners: "-25%" or "-15%"
+	• Normal speed: "+0%"
+	• Faster native speed: "+15%" or "+25%"
+• Voice Pitch (pitch). Raises or lowers the vocal tone in Hertz (Hz).
+	• Deeper tone: "-10Hz" or "-5Hz"
+	• Normal tone: "+0Hz"
+	• Higher tone: "+5Hz" or "+10Hz"
+• Volume (volume). Adjusts loudness percentage.
+	• Quieter: "-20%"
+	• Normal: "+0%"
+	• Louder: "+20%"
+How to apply all three in your code:
+python
+communicate = edge_tts.Communicate(
+    text=german_text,
+    voice="de-DE-ConradNeural",
+    rate="-15%",
+    pitch="-2Hz",
+    volume="+10%"
+)
+Use code with caution.
+
+3. Translation Settings (MyMemoryTranslator)
+
+You can adjust how your English text gets translated before speech generation:
+• Input English Dialect (source). Change "en-GB" (British English) to "en-US" (American English) so slang and spelling match how you type.
+• Target German Dialect (target). Change "de-DE" to "de-AT" (Austrian) or "de-CH" (Swiss) if you are learning a specific regional vocabulary.
+• Alternative Free Translators. If MyMemoryTranslator ever feels slow, deep-translator lets you swap the import line to Linguee or Pons (great for single words and dictionary definitions):python
+from deep_translator import PonsTranslator
+# Great for single vocabulary words:
+german_word = PonsTranslator(source="en", target="de").translate("apple")
+Use code with caution.
+
+4. Folder & File Naming Settings
+
+You can customize how your study archive is saved on your computer:
+• Main Directory (PARENT_FOLDER). Change "audio_transcript" to any path, such as "C:/Users/YourName/Desktop/German_Notes".
+• Subfolder Length (clean_name[:40]). Increase 40 to 80 if you translate full paragraphs and want longer folder names, or change it to 20 for short folder names.
+• Audio Format (audio.mp3). Change "audio.mp3" to "audio.wav" or "audio.webm" if your audio player prefers a different format.
+• Subtitle / Word Timing File (.vtt). edge-tts can also generate a subtitle file synced to the audio using SubMaker, which lets you see exact timestamps for every spoken German word.
+Would you like me to combine your favorite settings into a single updated script (for example, adding a continuous loop so you can keep typing phrases without restarting, or auto-playing the audio right after saving)?
