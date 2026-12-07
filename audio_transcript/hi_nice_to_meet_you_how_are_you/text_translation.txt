@@ -1,0 +1,3 @@
+English: Hi, Nice to meet you. How are you ?
+German:  Hallo, schön, dich kennenzulernen. Wie geht es dir?
+German:  Hallo, Freut mich!. Wie geht es dir?

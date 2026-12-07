@@ -7,7 +7,7 @@ import edge_tts
 # Settings
 PARENT_FOLDER = "audio_transcript"
 VOICE = "de-DE-KatjaNeural"  # Options: de-DE-KatjaNeural, de-DE-ConradNeural
-SPEED = "+0%"              
+SPEED = "-10%"              
 
 def make_safe_folder_name(text: str) -> str:
     # Remove punctuation/invalid filename characters and replace spaces with underscores
